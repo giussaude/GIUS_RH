@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conferir comprovante de ponto · GIUS</title>
+<style>body{font-family:system-ui,sans-serif;background:#f1f5f9;margin:0;padding:20px;color:#17212b}.c{max-width:460px;margin:30px auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 10px #0002}h1{font-size:18px;margin:0 0 14px}.ok{color:#0a7a3d;font-weight:800;font-size:20px}.no{color:#b42318;font-weight:800;font-size:20px}p{margin:6px 0}.mu{color:#667;font-size:12px;word-break:break-all}</style></head><body><div class="c"><h1>Conferência de comprovante de ponto</h1><div id="r"><p>Conferindo...</p></div><p class="mu">GIUS · Gestão Inteligente de Unidades de Saúde</p></div>
+<script>
+(async()=>{const q=new URLSearchParams(location.search),n=+q.get('n'),h=(q.get('h')||'').toLowerCase(),r=document.getElementById('r');
+const T=(c,t)=>{const p=document.createElement('p');if(c)p.className=c;p.textContent=t;r.appendChild(p)};
+try{const x=await fetch('https://aalsrrhshieimdwggqkq.supabase.co/rest/v1/rpc/verificar_comprovante',{method:'POST',headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhbHNycmhzaGllaW1kd2dncWtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MTE3MzUsImV4cCI6MjExMTk4NzczNX0.4zpqJUAKKLYAxmaoSrD364MQ142kOcJ4ZOpSGQlC2cU','Content-Type':'application/json'},body:JSON.stringify({p_nsr:n,p_hash:h})});const d=await x.json();r.textContent='';
+if(d&&d.ok){T('ok','✓ Comprovante válido');T('','Empregador: '+d.empregador);T('','Trabalhador: '+d.nome+(d.cpf?' · CPF '+d.cpf:''));T('',d.tipo+' · '+new Date(d.em).toLocaleString('pt-BR'));T('','NSR: '+d.nsr);T('mu','Código hash: '+h)}
+else{T('no','✗ Comprovante não encontrado');T('','Os dados do QR Code não conferem com nenhum registro. Confira se o documento está completo e sem alterações.')}}
+catch(e){r.textContent='';T('no','Não foi possível conferir agora.');T('','Verifique a internet e tente de novo.')}})();
+</script></body></html>
